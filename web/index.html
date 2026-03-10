@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vedic Kundli | South Indian Chart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="stars-container"></div>
+    <div class="container">
+      <header>
+        <h1>Vedic Kundli</h1>
+        <p class="subtitle">South Indian chart (sidereal Lahiri) with planets, houses, degrees</p>
+      </header>
+
+      <div class="main-layout">
+        <section class="card">
+          <h2 class="card-title">Birth Details</h2>
+          <form id="form">
+            <div class="input-group">
+              <label for="place">Place (search)</label>
+              <input id="place" name="place" type="text" placeholder="Warangal" autocomplete="off" />
+              <div id="search-results" aria-label="Place search results"></div>
+              <div class="help">Type 3+ letters to fetch suggestions.</div>
+            </div>
+
+            <div class="input-group">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="input-group">
+              <label for="time">Time</label>
+              <input id="time" name="time" type="time" step="60" required />
+            </div>
+            <div class="input-group">
+              <label for="tz_offset">Timezone offset</label>
+              <input id="tz_offset" name="tz_offset" type="text" placeholder="+05:30" required />
+              <div class="help">Example: India is +05:30</div>
+            </div>
+
+            <div class="input-group">
+              <label for="lat">Latitude</label>
+              <input id="lat" name="lat" type="number" step="0.0001" required />
+            </div>
+            <div class="input-group">
+              <label for="lon">Longitude</label>
+              <input id="lon" name="lon" type="number" step="0.0001" required />
+            </div>
+            <div class="input-group">
+              <label for="house_system">House system</label>
+              <select id="house_system" name="house_system">
+                <option value="P" selected>Placidus (P) (cusps with degrees)</option>
+                <option value="W">Whole Sign (W) (cusps will be 0°)</option>
+                <option value="E">Equal (E)</option>
+                <option value="K">Koch (K)</option>
+                <option value="O">Porphyry (O)</option>
+              </select>
+            </div>
+
+            <button id="btn" type="submit" class="btn-generate">Generate Kundli</button>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <div class="meta">
+              <div id="meta"></div>
+              <div id="angles"></div>
+              <div id="health"></div>
+            </div>
+          </form>
+        </section>
+
+        <section class="chart-area">
+          <div class="south-chart" id="kundli-grid" aria-label="South Indian chart">
+            <div class="center-box">
+              <h2>RASHI</h2>
+              <div class="center-sub">Planets show degrees, R=retrograde</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
